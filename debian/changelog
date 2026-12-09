@@ -1,3 +1,22 @@
+lliurex-store (1.8.2.4) jammy; urgency=medium
+
+  * Sync version with noble
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 09 Dec 2026 14:07:14 +0100
+
+lliurex-store (1.8.2.3) jammy; urgency=medium
+
+  * Only show menu selector in installer btn if app is available
+  * Fix exception if rss fails to read blog data
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 09 Dec 2026 18:49:29 +0100
+
+lliurex-store (1.8.2.2) jammy; urgency=medium
+
+  * If app is unknown check if it seems a zmd
+
+ -- Juanma1980 <juanma1980@gmail.com>  Wed, 09 Dec 2026 14:06:35 +0100
+
 lliurex-store (1.8.2.1) jammy; urgency=medium
 
   * Add splash screen
