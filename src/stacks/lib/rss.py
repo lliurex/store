@@ -182,7 +182,7 @@ class rssParser(QThread):
 				with open(fCache,"r") as f:
 					jcontent=json.loads(f.read())
 			except:
-				print("Reading {}/{} error!!".format(self.cache,feed))
+				print("Reading {} error!!".format(fCache))
 			else:
 				if len(jcontent)>0:
 					self._debug("Content for {0} loaded {1}".format(self.feed,fCache))
