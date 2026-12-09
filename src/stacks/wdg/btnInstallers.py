@@ -185,11 +185,14 @@ class QPushButtonInstaller(QPushButton):
 		self.setVisible(True)
 		self.setEnabled(True)
 		self.setText(i18n["BTN_INSTALL"])
+		if self.menu()==None:
+			self.setMenu(self.menuInstaller)
 		self.instBundle=""
 	#def _setAppAvailable
 
 	def _setAppInstalled(self):
 		self.setText(i18n.get("BTN_REMOVE"))
+		self.setMenu(None)
 		action="remove"
 	#def _setAppInstalled
 
