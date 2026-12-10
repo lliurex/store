@@ -318,24 +318,25 @@ class appHelper(QObject):
 
 	def getInstalledBundle(self,app):
 		installBundle=""
-		bundles=app.get("bundle",{})
-		states=app.get("status",{})
-		zmd=False
-		if bundles.get("unknown")!=None and bundles.get("package")==None and len(bundles)==1:
-			#It's an app coming from a specific installer (zmd with only one app)
-			#Fake states
-			states.update({"unknown":states.get("package","1")})
-		if len(states)>0:
-			for bundle,state in states.items():
-				if int(state)==0 and bundle in bundles: #zmd are of kind unknown, but installs as packagekind
-					installBundle=bundle
-					break
-				elif "unknown" in bundles and int(state)==0:
-					if bundles["unknown"]!=app["id"]: #if == then seems a zmd, fake it
+		if isinstance(app,dict)==True:
+			bundles=app.get("bundle",{})
+			states=app.get("status",{})
+			zmd=False
+			if bundles.get("unknown")!=None and bundles.get("package")==None and len(bundles)==1:
+			        #It's an app coming from a specific installer (zmd with only one app)
+			        #Fake states
+			        states.update({"unknown":states.get("package","1")})
+			if len(states)>0:
+				for bundle,state in states.items():
+					if int(state)==0 and bundle in bundles: #zmd are of kind unknown, but installs as packagekind
 						installBundle=bundle
-						if installBundle not in bundles:
-							bundles[installBundle]=app["id"]
 						break
+					elif "unknown" in bundles and int(state)==0:
+						if bundles["unknown"]!=app["id"]: #if == then seems a zmd, fake it
+							installBundle=bundle
+							if installBundle not in bundles:
+								bundles[installBundle]=app["id"]
+							break
 		if installBundle!="":
 			if bundles[installBundle]==bundles.get("unknown","") and len(bundles)>1:
 				installBundle=""

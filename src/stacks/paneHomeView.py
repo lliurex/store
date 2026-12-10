@@ -63,6 +63,14 @@ class main(QWidget):
 			th.stop()
 			th.quit()
 			th.wait()
+		selfDict["_rebost"].blockSignals(True)
+		selfDict["_rebost"].requestInterruption()
+		selfDict["_rebost"].quit()
+		selfDict["_rebost"].wait()
+		selfDict["runner"].blockSignals(True)
+		selfDict["runner"].requestInterruption()
+		selfDict["runner"].quit()
+		selfDict["runner"].wait()
 	#def _onDestroy
 
 	def _openBlog(self,*args):
@@ -121,7 +129,6 @@ class main(QWidget):
 		lay.addWidget(lblChoi,0,0)
 		lblChoi.setObjectName("lbl")
 		self.choiceApps=self._defChoiceApps()
-		self.choiceApps.loadChoice()
 		lay.addWidget(self.choiceApps,1,0)
 		return(wdg)
 	#def _defChoice
@@ -148,7 +155,6 @@ class main(QWidget):
 		btnApps.clicked.connect(lambda x: self._openBlog("",dataApps))
 		lay.addWidget(btnApps,0,0,Qt.AlignRight)
 		self.appsedu=self._defAppseduApps()
-		self.appsedu.loadApps()
 		lay.addWidget(self.appsedu,1,0)
 		return(wdg)
 	#def _defAppsedu
@@ -169,14 +175,18 @@ class main(QWidget):
 		self.layout().setRowStretch(2,0)
 	#def __initScreen__
 
+	def _chkContents(self):
+		if self.choiceApps.count()<=1:
+			self.choiceApps.loadChoice()
+		if self.blog.count()<=1:
+			self.blog.loadBlog()
+		if self.appsedu.count()<=1: 
+			self.appsedu.loadApps()
+	#def _chkContents
+
 	def updateScreen(self):
 		#Ensure that there's info after all
-		if self.choiceApps.count()==1:
-			self.choiceApps.loadChoice()
-		if self.blog.count()==0:
-			self.blog.loadBlog()
-		if self.appsedu.count()==0: 
-			self.appsedu.loadApps()
+		self._chkContents()
 	#def updateScreen
 
 	def updateBtn(self,btn,app):

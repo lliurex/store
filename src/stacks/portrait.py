@@ -7,7 +7,7 @@ import json
 from rebost import store 
 from PySide6.QtWidgets import QApplication, QLabel,QPushButton,QGridLayout,QHBoxLayout, QWidget,QVBoxLayout
 from PySide6 import QtGui
-from PySide6.QtCore import Qt,Signal,QThread
+from PySide6.QtCore import Qt,Signal
 from QtExtraWidgets import QStackedWindowItem
 from wdg.btnRebost import QPushButtonRebostApp
 from wdg.prgBar import QProgressImage 
@@ -76,6 +76,7 @@ class portrait(QStackedWindowItem):
 		selfDict["_llxup"].wait()
 		selfDict["progress"].blockSignals(True)
 		selfDict["progress"].stop()
+		selfDict["progress"].destroy()
 	#def _onDestroy
 
 	def _initRegisters(self):
@@ -123,6 +124,7 @@ class portrait(QStackedWindowItem):
 	def _endGetLockStatus(self,*args):
 		oldLock=self.locked
 		self.locked,lockedUser=self.aux.getLockStatus(*args)
+		print("LOCKED: {} {}".format(self.locked,oldLock))
 		if self.locked!=oldLock:
 			if self.locked==False: #conf is unlocked, check groups 
 				if lockedUser==True:
@@ -635,6 +637,8 @@ class portrait(QStackedWindowItem):
 			self.barCategories.show()
 		else:
 			self.barCategories.hide()
+			if self._homeView.isVisible()==True:
+				self._homeView.updateScreen()
 		self.setCursor(self.oldCursor)
 	#def _showPane
 
