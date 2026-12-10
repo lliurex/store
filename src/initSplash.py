@@ -56,10 +56,10 @@ class QSplashWidget(QWidget):
 		self.animation.start()
 	#def __init__
 
-	def close(self):
+	def stop(self):
 		self.animation.stop()
 		self.prg.setValue(100)
 		QApplication.processEvents()
 		time.sleep(0.2)
-		self.destroy()
+		self.close()
 

@@ -63,6 +63,14 @@ class main(QWidget):
 			th.stop()
 			th.quit()
 			th.wait()
+		selfDict["_rebost"].blockSignals(True)
+		selfDict["_rebost"].requestInterruption()
+		selfDict["_rebost"].quit()
+		selfDict["_rebost"].wait()
+		selfDict["runner"].blockSignals(True)
+		selfDict["runner"].requestInterruption()
+		selfDict["runner"].quit()
+		selfDict["runner"].wait()
 	#def _onDestroy
 
 	def _openBlog(self,*args):

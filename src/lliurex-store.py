@@ -53,6 +53,6 @@ mw.setStyleSheet("""QWidget#MAIN{background:#002c4f; color:#FFFFFF;margin:0px;pa
 (w,h) = app.primaryScreen().size().toTuple()
 mw.setMinimumWidth(int(w*0.9))
 mw.setMinimumHeight(int(h*0.9))
+spl.stop()
 mw.show()
-spl.close()
 app.exec_()

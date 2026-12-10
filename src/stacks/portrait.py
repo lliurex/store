@@ -4,11 +4,10 @@ from functools import partial
 import os
 import subprocess
 import json
+from rebost import store 
 from PySide2.QtWidgets import QApplication, QLabel,QPushButton,QGridLayout,QHBoxLayout, QWidget,QVBoxLayout
 from PySide2 import QtGui
 from PySide2.QtCore import Qt,Signal
-from QtExtraWidgets import QStackedWindowItem
-from rebost import store 
 from QtExtraWidgets import QStackedWindowItem
 from wdg.btnRebost import QPushButtonRebostApp
 from wdg.prgBar import QProgressImage 
@@ -77,6 +76,7 @@ class portrait(QStackedWindowItem):
 		selfDict["_llxup"].wait()
 		selfDict["progress"].blockSignals(True)
 		selfDict["progress"].stop()
+		selfDict["progress"].destroy()
 	#def _onDestroy
 
 	def _initRegisters(self):
