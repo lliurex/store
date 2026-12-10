@@ -636,6 +636,8 @@ class portrait(QStackedWindowItem):
 			self.barCategories.show()
 		else:
 			self.barCategories.hide()
+			if self._homeView.isVisible()==True:
+				self._homeView.updateScreen()
 		self.setCursor(self.oldCursor)
 	#def _showPane
 
