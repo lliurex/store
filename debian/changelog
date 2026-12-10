@@ -1,3 +1,9 @@
+lliurex-store (1.8.2.5) jammy; urgency=medium
+
+  * Show main gui only after splash ends
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 10 Dec 2026 07:36:34 +0100
+
 lliurex-store (1.8.2.4) jammy; urgency=medium
 
   * Sync version with noble
