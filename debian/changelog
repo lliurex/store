@@ -1,3 +1,10 @@
+lliurex-store (1.8.2.5) noble; urgency=medium
+
+  * Show main gui only after splash ends
+  * Clean all threads on exit
+
+ -- Juanma1980 <juanma1980@gmail.com>  Thu, 10 Dec 2026 17:06:02 +0100
+
 lliurex-store (1.8.2.3) noble; urgency=medium
 
   * Only show menu selector in installer btn if app is available
